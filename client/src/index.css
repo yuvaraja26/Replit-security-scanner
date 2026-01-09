@@ -1,0 +1,102 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* HSL Values for easy manipulation */
+  /* Background: #111827 (Deep Blue-Gray) */
+  --background: 220 39% 11%;
+  /* Foreground: #E5E7EB (Text Primary) */
+  --foreground: 220 13% 91%;
+
+  /* Cards/Secondary: #1F2933 */
+  --card: 215 25% 16%;
+  --card-foreground: 220 13% 91%;
+  --popover: 215 25% 16%;
+  --popover-foreground: 220 13% 91%;
+
+  /* Primary: #3B82F6 (Professional Blue) */
+  --primary: 217 91% 60%;
+  --primary-foreground: 0 0% 100%;
+
+  /* Secondary: #9CA3AF (Text Secondary) used as muted UI elements */
+  --secondary: 215 16% 47%;
+  --secondary-foreground: 0 0% 100%;
+
+  /* Muted: Lighter gray for backgrounds */
+  --muted: 215 25% 20%;
+  --muted-foreground: 215 20% 65%;
+
+  /* Accent: Same as primary usually, or distinct */
+  --accent: 217 91% 60%;
+  --accent-foreground: 0 0% 100%;
+
+  /* Destructive: #EF4444 */
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+
+  /* Success: #10B981 */
+  --success: 158 64% 52%; 
+  /* Warning: #F97316 */
+  --warning: 24 94% 53%;
+
+  --border: 215 25% 20%;
+  --input: 215 25% 20%;
+  --ring: 217 91% 60%;
+
+  --radius: 0.5rem;
+  
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-display: 'Space Grotesk', sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased font-sans selection:bg-primary/30 selection:text-primary-foreground;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply font-bold tracking-tight text-white;
+  }
+
+  code, pre {
+    font-family: var(--font-mono);
+  }
+}
+
+@layer components {
+  /* Custom scrollbar for dark theme */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted rounded-full hover:bg-muted-foreground/50 transition-colors;
+  }
+}
+
+/* Glassmorphism utilities */
+.glass {
+  @apply bg-card/60 backdrop-blur-md border border-white/5 shadow-xl;
+}
+
+.glass-panel {
+  @apply bg-[#1F2933]/80 backdrop-blur-lg border border-white/10 shadow-2xl rounded-xl;
+}
+
+/* Grid background pattern */
+.bg-grid-pattern {
+  background-size: 40px 40px;
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+}
